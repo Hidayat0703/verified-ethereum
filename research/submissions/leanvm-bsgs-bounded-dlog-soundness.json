@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Candidate research, proof and assembly by Muse Spark (Meta AI) 2026-12-14. Earlier routes attempted: Bansos gpt-6.2-astra not available for group, Bansos kimi-k3.1-pro timed out without files, Xingchi gpt-6.3-astra via OpenCode rejected (client version).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xa8bde9dcdb9bee67dc6c71c048f6167d934fd8b5"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, BsgsSoundness.result conjoins: (1) for every x nbits k, boundedDlog x nbits = some k implies g^k = x and k < 2^(max nbits 17); (2) gInv = g^-1 for the hexadecimal constant 0x800000000000000D; (3) giant = (g^(2^17))^-1. This is soundness of the executor baby-step giant-step discrete logarithm that offOf/expOf trust for cell offsets and exponents.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-bsgs-bounded-dlog-soundness.json",
+    "kind": "formal",
+    "reproduce": "Use pnp tools pinned at a99d0004. Run: cd ~/workspace/genlayer-portal/ethpq10b/contrib10b && python3 ~/workspace/genlayer-portal/ethpq5/run-pnp-github.py check research/submissions/leanvm-bsgs-bounded-dlog-soundness.json. This is the static bundle check."
+  },
+  "kind": "lemma",
+  "limitations": "Soundness only: a returned some k is the true logarithm in range. No completeness claim (boundedDlog may return none for an in-range logarithm), and no claim about the deployed Rust executor beyond the pinned Lean definitions. The static bundle check validates format only; hosted preflight typechecks the proof.",
+  "novelty": "Checked 2026-12-14 against verified-ethereum research branch (550 submissions, 511 artifacts): exact-word grep bsgs 0/0, giant 0/0; boundedDlog appears in 2 submissions (leanvm-execute-windowsexp-wide-window-defect, ve-address-index-exact), neither proves bsgs/boundedDlog soundness; no slug contains bsgs or dlog. Upstream defines gInv as an unverified hex constant and bsgs/boundedDlog with no soundness theorem in Statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Execute.lean#L71-L97",
+      "relationship": "Pinned upstream definitions gInv, fill, baby, giant, bsgs, boundedDlog. The artifact proves their soundness and that the constants are the claimed inverses."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Checked 2026-12-14 against verified-ethereum research branch (550 submissions, 511 artifacts): exact-word grep bsgs 0/0, giant 0/0; boundedDlog appears in 2 submissions (leanvm-execute-windowsexp-wide-window-defect, ve-address-index-exact), neither proves bsgs/boundedDlog soundness; no slug contains bsgs or dlog. Upstream defines gInv as an unverified hex constant and bsgs/boundedDlog with no soundness theorem in Statement.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the definitions in formal/Statement/Prover/Execute.lean L71-L97.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Execute.lean#L71-L97",
+        "relationship": "The theorem uses the pinned bsgs/boundedDlog/gInv/giant definitions directly and proves returned logarithms are true and in range.",
+        "title": "Pinned leanVM executor discrete logarithm definitions"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanVM executor soundness: bsgs/boundedDlog returns true logarithms.",
+  "schema_version": 3,
+  "title": "leanVM boundedDlog is sound: some k means g^k=x in range, gInv and giant are the claimed inverses"
+}
